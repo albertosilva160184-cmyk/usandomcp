@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Página interativa de teste e emissão de notificações web usando HTML, JSON e JavaScript.">
+  <title>NotifierHub - Emissor de Notificações com HTML, JSON & JS</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Style CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="logo-badge">⚡ Web Notification Engine</div>
+      <h1>Gerador de Notificações Interativas</h1>
+      <p>Pressione o botão para emitir notificações nativas do sistema e visualizações em tela alimentadas por dados JSON.</p>
+    </header>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <div class="status-indicator">
+        <span id="status-dot" class="status-dot"></span>
+        <span id="status-text">Verificando suporte a notificações...</span>
+      </div>
+      <button id="btn-request-perm" class="btn-small">🔔 Ativar Notificações do Sistema</button>
+    </div>
+
+    <!-- Main Trigger Card -->
+    <div class="main-trigger-card">
+      <h2 style="font-size: 1.5rem;">Pronto para disparar?</h2>
+      <p style="color: var(--text-muted); max-width: 500px;">
+        Clique no botão principal abaixo para disparar uma notificação com som sintetizado e animação.
+      </p>
+
+      <button id="btn-main-trigger" class="btn-giant">
+        <span style="font-size: 1.6rem;">🔔</span> DISPARAR NOTIFICAÇÃO
+      </button>
+
+      <div style="width: 100%; border-top: 1px solid var(--border-color); margin: 1rem 0;"></div>
+
+      <p style="font-size: 0.9rem; color: var(--text-muted); font-weight: 500;">Modelos Pré-definidos do arquivo JSON:</p>
+
+      <div class="preset-buttons">
+        <button id="btn-preset-welcome" class="btn-preset">
+          <span>🎉</span> Boas-vindas
+        </button>
+        <button id="btn-preset-alert" class="btn-preset">
+          <span>⚡</span> Alerta de Sistema
+        </button>
+        <button id="btn-preset-msg" class="btn-preset">
+          <span>💬</span> Nova Mensagem
+        </button>
+      </div>
+    </div>
+
+    <!-- Form + JSON Display Grid -->
+    <div class="grid-two-col">
+      <!-- Custom Builder Form -->
+      <div class="card">
+        <h2>✨ Criar Notificação Customizada</h2>
+        <form id="form-custom-notif">
+          <div class="form-group">
+            <label for="custom-title">Título da Notificação</label>
+            <input type="text" id="custom-title" class="form-input" placeholder="Ex: Tarefa Concluída" value="🚀 Nova Notificação Criada" required>
+          </div>
+
+          <div class="form-group">
+            <label for="custom-body">Conteúdo da Mensagem</label>
+            <textarea id="custom-body" class="form-textarea" placeholder="Digite a mensagem..." required>Esta notificação foi gerada dinamicamente via formulário e processada em JSON!</textarea>
+          </div>
+
+          <div class="grid-two-col" style="gap: 0.75rem;">
+            <div class="form-group">
+              <label for="custom-type">Tipo / Estilo</label>
+              <select id="custom-type" class="form-select">
+                <option value="success">Sucesso (Verde)</option>
+                <option value="warning">Alerta (Amarelo)</option>
+                <option value="info" selected>Informação (Azul)</option>
+                <option value="danger">Erro (Vermelho)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="custom-sound">Efeito Sonoro</label>
+              <select id="custom-sound" class="form-select">
+                <option value="chime" selected>Chime (Harmônico)</option>
+                <option value="alert">Alerta (Sinalizador)</option>
+                <option value="pop">Pop (Suave)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-preset" style="background: var(--primary); color: #fff; margin-top: 0.5rem; justify-content: center;">
+            🚀 Emitir Notificação Customizada
+          </button>
+        </form>
+      </div>
+
+      <!-- JSON Viewer Card -->
+      <div class="card">
+        <h2>📄 Estrutura JSON (notifications.json)</h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">
+          Dados transmitidos e consumidos pelo script JavaScript em tempo real:
+        </p>
+        <div class="json-viewer-container">
+          <pre><code id="json-code">Carregando JSON...</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- History Log Card -->
+    <div class="card">
+      <h2>📜 Histórico de Notificações Emitidas</h2>
+      <div id="history-list" class="history-list">
+        <div style="font-size: 0.875rem; color: var(--text-muted); text-align: center; padding: 1rem;">
+          Nenhuma notificação emitida ainda. Pressione o botão acima!
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
