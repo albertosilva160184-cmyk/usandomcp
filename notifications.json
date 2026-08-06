@@ -1,41 +1,14 @@
 {
   "settings": {
-    "appName": "NotifierHub",
+    "appName": "Stitch Notifier",
     "defaultDuration": 5000,
-    "soundEnabled": true
+    "soundEnabled": true,
+    "theme": "stitch"
   },
   "notifications": [
-    {
-      "id": "welcome",
-      "title": "🎉 Bem-vindo ao NotifierHub!",
-      "body": "Sua página de notificações interativas com HTML, JS e JSON está pronta para uso.",
-      "icon": "https://cdn-icons-png.flaticon.com/512/1827/1827504.png",
-      "type": "success",
-      "sound": "chime"
-    },
-    {
-      "id": "system_alert",
-      "title": "⚡ Alerta do Sistema",
-      "body": "Você pressionou o botão de teste de notificação do sistema com sucesso!",
-      "icon": "https://cdn-icons-png.flaticon.com/512/564/564619.png",
-      "type": "warning",
-      "sound": "alert"
-    },
-    {
-      "id": "message_received",
-      "title": "💬 Nova Mensagem Recebida",
-      "body": "Maria enviou: 'O projeto foi concluído com sucesso!'",
-      "icon": "https://cdn-icons-png.flaticon.com/512/1077/1077012.png",
-      "type": "info",
-      "sound": "pop"
-    },
-    {
-      "id": "task_completed",
-      "title": "✅ Tarefa Concluída",
-      "body": "A exportação dos dados JSON foi finalizada sem erros.",
-      "icon": "https://cdn-icons-png.flaticon.com/512/190/190411.png",
-      "type": "success",
-      "sound": "chime"
-    }
+    { "id": "ohana",      "title": "👨‍👩‍👧 Ohana significa família!", "body": "Família não abandona ninguém. Stitch está aqui com você! 🌺", "type": "success", "sound": "chime" },
+    { "id": "meega",      "title": "👾 Meega nala kweesta!",          "body": "Stitch quer destruir tudo... mas também quer um abraço. 💙",  "type": "warning", "sound": "alert" },
+    { "id": "aloha",      "title": "🌺 Aloha! Nova mensagem!",         "body": "Alguém disse Aloha! Stitch está animado para ver você! 🌊",  "type": "info",    "sound": "pop"   },
+    { "id": "experiment", "title": "🧬 Experimento 626 ativado!",      "body": "Função concluída com sucesso! Stitch aprova! 🛸",             "type": "success", "sound": "chime" }
   ]
 }

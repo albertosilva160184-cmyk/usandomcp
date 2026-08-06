@@ -3,136 +3,175 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Página interativa de teste e emissão de notificações web usando HTML, JSON e JavaScript.">
-  <title>NotifierHub - Emissor de Notificações com HTML, JSON & JS</title>
-
-  <!-- Google Fonts -->
+  <meta name="description" content="Stitch Notifier - Página de notificações temática do Experimento 626!">
+  <title>Stitch Notifier 🛸 - Experimento 626</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-
-  <!-- Style CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Fira+Code&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+  <!-- Floating bubbles -->
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+
   <div class="container">
-    <!-- Header -->
+
+    <!-- HEADER with Stitch Mascot -->
     <header>
-      <div class="logo-badge">⚡ Web Notification Engine</div>
-      <h1>Gerador de Notificações Interativas</h1>
-      <p>Pressione o botão para emitir notificações nativas do sistema e visualizações em tela alimentadas por dados JSON.</p>
+      <!-- Stitch SVG Mascot -->
+      <div class="stitch-mascot-wrapper" id="stitch-mascot" title="Clique no Stitch!">
+        <div class="stitch-speech" id="stitch-speech">Ohana significa família! 💙</div>
+
+        <svg class="stitch-svg" id="stitch-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stitch mascot">
+          <ellipse cx="48" cy="55" rx="28" ry="18" fill="#1e40af" transform="rotate(-30 48 55)"/>
+          <ellipse cx="152" cy="55" rx="28" ry="18" fill="#1e40af" transform="rotate(30 152 55)"/>
+          <ellipse cx="48" cy="55" rx="18" ry="10" fill="#2563eb" transform="rotate(-30 48 55)"/>
+          <ellipse cx="152" cy="55" rx="18" ry="10" fill="#2563eb" transform="rotate(30 152 55)"/>
+          <line x1="42" y1="44" x2="38" y2="55" stroke="#1d4ed8" stroke-width="2" opacity="0.6"/>
+          <line x1="50" y1="43" x2="50" y2="55" stroke="#1d4ed8" stroke-width="2" opacity="0.6"/>
+          <line x1="158" y1="44" x2="162" y2="55" stroke="#1d4ed8" stroke-width="2" opacity="0.6"/>
+          <line x1="150" y1="43" x2="150" y2="55" stroke="#1d4ed8" stroke-width="2" opacity="0.6"/>
+          <ellipse cx="100" cy="120" rx="62" ry="68" fill="#1d4ed8"/>
+          <ellipse cx="100" cy="90" rx="58" ry="55" fill="#2563eb"/>
+          <ellipse cx="100" cy="125" rx="35" ry="28" fill="#60a5fa" opacity="0.4"/>
+          <line x1="62" y1="80" x2="55" y2="70" stroke="#1e40af" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+          <line x1="70" y1="75" x2="65" y2="64" stroke="#1e40af" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+          <line x1="138" y1="80" x2="145" y2="70" stroke="#1e40af" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+          <line x1="130" y1="75" x2="135" y2="64" stroke="#1e40af" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+          <ellipse cx="80" cy="83" rx="14" ry="16" fill="#fff"/>
+          <ellipse cx="120" cy="83" rx="14" ry="16" fill="#fff"/>
+          <ellipse cx="82" cy="85" rx="9" ry="10" fill="#111827" id="eye-l"/>
+          <ellipse cx="122" cy="85" rx="9" ry="10" fill="#111827" id="eye-r"/>
+          <circle cx="86" cy="81" r="3.5" fill="white"/>
+          <circle cx="126" cy="81" r="3.5" fill="white"/>
+          <circle cx="78" cy="87" r="1.5" fill="white" opacity="0.6"/>
+          <circle cx="118" cy="87" r="1.5" fill="white" opacity="0.6"/>
+          <ellipse cx="100" cy="100" rx="9" ry="6" fill="#7c3aed"/>
+          <ellipse cx="100" cy="99" rx="5" ry="3" fill="#6d28d9" opacity="0.5"/>
+          <circle cx="96" cy="102" r="2" fill="#4c1d95"/>
+          <circle cx="104" cy="102" r="2" fill="#4c1d95"/>
+          <path id="stitch-mouth" d="M 86 112 Q 100 124 114 112" stroke="#1e3a8a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse cx="67" cy="103" rx="10" ry="6" fill="#7c3aed" opacity="0.25"/>
+          <ellipse cx="133" cy="103" rx="10" ry="6" fill="#7c3aed" opacity="0.25"/>
+          <ellipse cx="44" cy="135" rx="18" ry="12" fill="#2563eb" transform="rotate(-20 44 135)"/>
+          <ellipse cx="156" cy="135" rx="18" ry="12" fill="#2563eb" transform="rotate(20 156 135)"/>
+          <ellipse cx="30" cy="132" rx="5" ry="7" fill="#60a5fa" transform="rotate(-40 30 132)"/>
+          <ellipse cx="38" cy="145" rx="5" ry="7" fill="#60a5fa" transform="rotate(-10 38 145)"/>
+          <ellipse cx="170" cy="132" rx="5" ry="7" fill="#60a5fa" transform="rotate(40 170 132)"/>
+          <ellipse cx="162" cy="145" rx="5" ry="7" fill="#60a5fa" transform="rotate(10 162 145)"/>
+          <ellipse cx="80" cy="178" rx="18" ry="14" fill="#1d4ed8"/>
+          <ellipse cx="120" cy="178" rx="18" ry="14" fill="#1d4ed8"/>
+          <ellipse cx="65" cy="183" rx="5" ry="7" fill="#60a5fa" transform="rotate(-15 65 183)"/>
+          <ellipse cx="80" cy="188" rx="5" ry="7" fill="#60a5fa"/>
+          <ellipse cx="95" cy="183" rx="5" ry="7" fill="#60a5fa" transform="rotate(15 95 183)"/>
+          <ellipse cx="105" cy="183" rx="5" ry="7" fill="#60a5fa" transform="rotate(-15 105 183)"/>
+          <ellipse cx="120" cy="188" rx="5" ry="7" fill="#60a5fa"/>
+          <ellipse cx="135" cy="183" rx="5" ry="7" fill="#60a5fa" transform="rotate(15 135 183)"/>
+          <ellipse cx="78" cy="48" rx="5" ry="12" fill="#1e40af" transform="rotate(-15 78 48)"/>
+          <ellipse cx="100" cy="42" rx="5" ry="14" fill="#1e40af"/>
+          <ellipse cx="122" cy="48" rx="5" ry="12" fill="#1e40af" transform="rotate(15 122 48)"/>
+        </svg>
+      </div>
+
+      <div class="logo-badge">🛸 Experimento 626</div>
+      <h1>Stitch Notifier</h1>
+      <p>Ohana significa família — e família nunca abandona uma notificação! 🌺</p>
     </header>
 
-    <!-- Status Bar -->
     <div class="status-bar">
       <div class="status-indicator">
         <span id="status-dot" class="status-dot"></span>
-        <span id="status-text">Verificando suporte a notificações...</span>
+        <span id="status-text">Verificando sistemas do Experimento 626...</span>
       </div>
-      <button id="btn-request-perm" class="btn-small">🔔 Ativar Notificações do Sistema</button>
+      <button id="btn-request-perm" class="btn-small">🔔 Ativar Sistema Galático</button>
     </div>
 
-    <!-- Main Trigger Card -->
     <div class="main-trigger-card">
-      <h2 style="font-size: 1.5rem;">Pronto para disparar?</h2>
-      <p style="color: var(--text-muted); max-width: 500px;">
-        Clique no botão principal abaixo para disparar uma notificação com som sintetizado e animação.
+      <h2 style="font-family: var(--font-display); font-size: 1.6rem; color: var(--stitch-light);">
+        Pronto para disparar, Stitch? 👾
+      </h2>
+      <p style="color: var(--text-muted); max-width: 480px;">
+        Clique no botão para Stitch emitir uma notificação com efeito sonoro! 🌊
       </p>
-
       <button id="btn-main-trigger" class="btn-giant">
-        <span style="font-size: 1.6rem;">🔔</span> DISPARAR NOTIFICAÇÃO
+        <span style="font-size: 1.5rem;">🛸</span> DISPARAR NOTIFICAÇÃO
       </button>
-
-      <div style="width: 100%; border-top: 1px solid var(--border-color); margin: 1rem 0;"></div>
-
-      <p style="font-size: 0.9rem; color: var(--text-muted); font-weight: 500;">Modelos Pré-definidos do arquivo JSON:</p>
-
+      <div style="width:100%; border-top: 1px solid var(--border-color); margin: 0.5rem 0;"></div>
+      <p style="font-size: 0.88rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Missões do Experimento 626:</p>
       <div class="preset-buttons">
-        <button id="btn-preset-welcome" class="btn-preset">
-          <span>🎉</span> Boas-vindas
-        </button>
-        <button id="btn-preset-alert" class="btn-preset">
-          <span>⚡</span> Alerta de Sistema
-        </button>
-        <button id="btn-preset-msg" class="btn-preset">
-          <span>💬</span> Nova Mensagem
-        </button>
+        <button id="btn-preset-ohana" class="btn-preset">👨‍👩‍👧 Ohana</button>
+        <button id="btn-preset-meega" class="btn-preset">👾 Meega!</button>
+        <button id="btn-preset-aloha" class="btn-preset">🌺 Aloha!</button>
+        <button id="btn-preset-exp"   class="btn-preset">🧬 Experimento</button>
       </div>
     </div>
 
-    <!-- Form + JSON Display Grid -->
     <div class="grid-two-col">
-      <!-- Custom Builder Form -->
       <div class="card">
-        <h2>✨ Criar Notificação Customizada</h2>
+        <h2>✨ Criar Missão Customizada</h2>
         <form id="form-custom-notif">
           <div class="form-group">
-            <label for="custom-title">Título da Notificação</label>
-            <input type="text" id="custom-title" class="form-input" placeholder="Ex: Tarefa Concluída" value="🚀 Nova Notificação Criada" required>
+            <label for="custom-title">Título da Missão</label>
+            <input type="text" id="custom-title" class="form-input" placeholder="Ex: Stitch diz Aloha!" value="🛸 Missão Stitch 626" required>
           </div>
-
           <div class="form-group">
-            <label for="custom-body">Conteúdo da Mensagem</label>
-            <textarea id="custom-body" class="form-textarea" placeholder="Digite a mensagem..." required>Esta notificação foi gerada dinamicamente via formulário e processada em JSON!</textarea>
+            <label for="custom-body">Mensagem do Stitch</label>
+            <textarea id="custom-body" class="form-textarea" placeholder="O que o Stitch quer dizer?" required>Meega Stitch! Esta notificação chegou das galáxias! 🌌</textarea>
           </div>
-
-          <div class="grid-two-col" style="gap: 0.75rem;">
+          <div class="grid-two-col" style="gap: 0.6rem;">
             <div class="form-group">
-              <label for="custom-type">Tipo / Estilo</label>
+              <label for="custom-type">Tipo</label>
               <select id="custom-type" class="form-select">
-                <option value="success">Sucesso (Verde)</option>
-                <option value="warning">Alerta (Amarelo)</option>
-                <option value="info" selected>Informação (Azul)</option>
-                <option value="danger">Erro (Vermelho)</option>
+                <option value="success">✅ Missão Completa</option>
+                <option value="warning">⚠️ Alerta Galático</option>
+                <option value="info" selected>ℹ️ Info do Stitch</option>
+                <option value="danger">❌ Caos do Stitch</option>
               </select>
             </div>
-
             <div class="form-group">
-              <label for="custom-sound">Efeito Sonoro</label>
+              <label for="custom-sound">Som</label>
               <select id="custom-sound" class="form-select">
-                <option value="chime" selected>Chime (Harmônico)</option>
-                <option value="alert">Alerta (Sinalizador)</option>
-                <option value="pop">Pop (Suave)</option>
+                <option value="chime" selected>🎵 Chime</option>
+                <option value="alert">🚨 Alerta</option>
+                <option value="pop">💬 Pop</option>
               </select>
             </div>
           </div>
-
-          <button type="submit" class="btn-preset" style="background: var(--primary); color: #fff; margin-top: 0.5rem; justify-content: center;">
-            🚀 Emitir Notificação Customizada
+          <button type="submit" class="btn-preset" style="background: linear-gradient(135deg, #1d4ed8, #7c3aed); color:#fff; margin-top:0.4rem; justify-content:center; border:none;">
+            🛸 Lançar Missão Customizada
           </button>
         </form>
       </div>
-
-      <!-- JSON Viewer Card -->
       <div class="card">
-        <h2>📄 Estrutura JSON (notifications.json)</h2>
-        <p style="font-size: 0.85rem; color: var(--text-muted);">
-          Dados transmitidos e consumidos pelo script JavaScript em tempo real:
-        </p>
+        <h2>📡 Dados da Missão (JSON)</h2>
+        <p style="font-size: 0.82rem; color: var(--text-muted);">Notificações carregadas do arquivo <code style="color: var(--stitch-light);">notifications.json</code>:</p>
         <div class="json-viewer-container">
-          <pre><code id="json-code">Carregando JSON...</code></pre>
+          <pre><code id="json-code">Conectando ao sistema galático...</code></pre>
         </div>
       </div>
     </div>
 
-    <!-- History Log Card -->
     <div class="card">
-      <h2>📜 Histórico de Notificações Emitidas</h2>
+      <h2>📜 Registro de Missões do Stitch</h2>
       <div id="history-list" class="history-list">
-        <div style="font-size: 0.875rem; color: var(--text-muted); text-align: center; padding: 1rem;">
-          Nenhuma notificação emitida ainda. Pressione o botão acima!
+        <div data-placeholder style="font-size: 0.875rem; color: var(--text-muted); text-align: center; padding: 1rem;">
+          Nenhuma missão iniciada ainda. O Stitch está esperando! 👾
         </div>
       </div>
     </div>
 
   </div>
 
-  <!-- Toast Container -->
+  <footer>
+    <p>💙 Feito com amor pelo Experimento 626 &mdash; Stitch Notifier &copy; 2026</p>
+  </footer>
+
   <div id="toast-container"></div>
-
-  <!-- JavaScript -->
   <script src="script.js"></script>
-
 </body>
 </html>
